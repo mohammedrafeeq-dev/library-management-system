@@ -33,15 +33,6 @@ A polished, portfolio-ready desktop application built with Python, Tkinter, and 
 - Pillow for image and UI asset handling
 - CSV module for simple export support
 
-## 📸 Screenshots
-
-![Dashboard](screenshots/dashboard.png)
-
-![Manage Books](screenshots/manage_books.png)
-
-![Issue/Return](screenshots/issue_return.png)
-
-![Search](screenshots/search.png)
 
 ## 🛠️ Installation
 
