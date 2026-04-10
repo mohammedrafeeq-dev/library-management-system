@@ -21,15 +21,6 @@ A portfolio-ready desktop application that manages library operations with clean
 - Pillow for image handling
 - CSV module for export functionality
 
-## Screenshots
-
-![Dashboard](screenshots/dashboard.png)
-
-![Manage Books](screenshots/manage_books.png)
-
-![Issue/Return](screenshots/issue_return.png)
-
-![Search](screenshots/search.png)
 
 ## How to Run
 
