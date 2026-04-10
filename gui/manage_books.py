@@ -9,7 +9,7 @@ from tkinter import ttk, messagebox
 import csv
 import os
 
-class ManageBooks(ttk.Frame):
+class ManageBooks(tk.Frame):
     """
     Manage Books frame for CRUD operations on books.
     """
@@ -22,7 +22,7 @@ class ManageBooks(ttk.Frame):
             parent: Parent widget.
             library: Library instance.
         """
-        super().__init__(parent)
+        super().__init__(parent, bg='')
         self.library = library
         self.selected_book = None
 
@@ -38,7 +38,7 @@ class ManageBooks(ttk.Frame):
         header.pack(pady=20)
 
         # Form frame
-        form_frame = ttk.Frame(self, style='Form.TFrame')
+        form_frame = tk.Frame(self, bg='', highlightthickness=1, bd=0)
         form_frame.pack(pady=10, padx=20, fill='x')
 
         # Title
@@ -57,7 +57,7 @@ class ManageBooks(ttk.Frame):
         self.quantity_entry.grid(row=2, column=1, padx=5, pady=5)
 
         # Buttons
-        btn_frame = ttk.Frame(form_frame)
+        btn_frame = tk.Frame(form_frame, bg='')
         btn_frame.grid(row=3, column=0, columnspan=2, pady=10)
 
         self.add_btn = ttk.Button(btn_frame, text="Add Book", command=self.add_book)
@@ -76,7 +76,7 @@ class ManageBooks(ttk.Frame):
         self.export_btn.pack(side='left', padx=5)
 
         # Treeview
-        tree_frame = ttk.Frame(self)
+        tree_frame = tk.Frame(self, bg='', highlightthickness=0)
         tree_frame.pack(pady=20, padx=20, fill='both', expand=True)
 
         columns = ('ID', 'Title', 'Author', 'Quantity', 'Available', 'Status')

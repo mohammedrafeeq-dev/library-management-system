@@ -1,90 +1,91 @@
-# Library Management System
+# Library Management System (OOP + Tkinter GUI)
 
-A professional desktop application for managing a library system built with Python, OOP principles, and Tkinter GUI.
+A portfolio-ready desktop application that manages library operations with clean architecture, object-oriented design, and a polished Tkinter GUI.
 
 ## Features
 
-- **User Roles**: Admin access for managing the library
-- **Book Management**: Add, update, delete, and view books
-- **Borrowing System**: Issue and return books with availability tracking
-- **Search Functionality**: Search books by title, author, or ID
-- **Data Persistence**: SQLite database for reliable data storage
-- **Modern UI**: Clean Tkinter interface with sidebar navigation
-- **Export to CSV**: Export book data to CSV file
+- Admin-driven library management
+- Add, update, and delete books
+- Search books by title, author, or ID
+- Issue and return books with availability validation
+- User borrowing tracking
+- Data persistence using SQLite
+- Export book data to CSV
+- Modern sidebar navigation interface
 
-## Project Structure
+## Tech Stack
 
-```
-library_system/
-│
-├── main.py                 # Application entry point
-├── models/
-│   ├── book.py            # Book model class
-│   ├── user.py            # User model class
-│
-├── services/
-│   ├── library.py         # Library business logic
-│   ├── database.py        # Database operations
-│
-├── gui/
-│   ├── app.py             # Main GUI controller
-│   ├── dashboard.py       # Dashboard page
-│   ├── manage_books.py    # Book management page
-│   ├── issue_return.py    # Issue/return page
-│   ├── search.py          # Search page
-│
-├── assets/
-│   └── styles.py          # UI styling
-│
-├── database/
-│   └── library.db         # SQLite database
-│
-├── requirements.txt       # Python dependencies
-├── .gitignore            # Git ignore file
-└── README.md             # This file
+- Python 3.13+
+- Tkinter for desktop GUI
+- SQLite for local data persistence
+- Pillow for image handling
+- CSV module for export functionality
+
+## Screenshots
+
+![Dashboard](screenshots/dashboard.png)
+
+![Manage Books](screenshots/manage_books.png)
+
+![Issue/Return](screenshots/issue_return.png)
+
+![Search](screenshots/search.png)
+
+## How to Run
+
+1. Ensure Python 3.7+ is installed on your system.
+2. Open a terminal inside the project directory.
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
 ```
 
-## Installation & Setup
-
-1. Ensure Python 3.7+ is installed
-2. Clone or download the project
-3. Install dependencies (tkinter is built-in, no external deps needed)
-4. Run the application:
+4. Start the application:
 
 ```bash
 python main.py
 ```
 
-## Usage
+5. Optionally add sample data for testing:
 
-1. **Dashboard**: View library statistics (total, available, borrowed books)
-2. **Manage Books**: Add new books, edit existing ones, delete books, export to CSV
-3. **Issue/Return**: Borrow books for users or return borrowed books
-4. **Search**: Find books by title, author, or ID
+```bash
+python test.py
+```
 
-## Sample Data
+## Project Structure
 
-Run `python test.py` to add sample books and users for testing.
+```
+Library Management System/
+├── main.py
+├── models/
+│   ├── book.py
+│   └── user.py
+├── services/
+│   ├── database.py
+│   └── library.py
+├── gui/
+│   ├── app.py
+│   ├── dashboard.py
+│   ├── manage_books.py
+│   ├── issue_return.py
+│   └── search.py
+├── assets/
+│   └── styles.py
+├── database/
+│   └── library.db
+├── screenshots/
+│   ├── dashboard.png
+│   ├── manage_books.png
+│   ├── issue_return.png
+│   └── search.png
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-## OOP Design
+## Notes
 
-- **Book**: Represents a book with ID, title, author, quantity, availability
-- **User**: Represents a library user with borrowed books tracking
-- **Library**: Manages books and users, handles business logic
-- **DatabaseManager**: Handles all SQLite database operations
-- **App**: Main GUI controller with page navigation
-
-## Technologies Used
-
-- Python 3
-- Tkinter (built-in GUI)
-- SQLite3 (built-in database)
-- CSV module (for export)
-
-## Code Quality
-
-- Object-oriented design with encapsulation
-- Separation of concerns (models, services, GUI)
-- Input validation and error handling
-- Docstrings for documentation
-- Clean, readable code structure
+- The app is designed for desktop use and keeps data locally in `database/library.db`.
+- Add actual screenshot images to the `screenshots/` folder for a production GitHub repository.
+- If you want to upload to GitHub, add a remote and push the repository.

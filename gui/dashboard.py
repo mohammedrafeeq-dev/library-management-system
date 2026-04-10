@@ -7,12 +7,13 @@ Displays library statistics.
 import tkinter as tk
 from tkinter import ttk
 
-class Dashboard(ttk.Frame):
+class Dashboard(tk.Frame):
     """
     Dashboard frame showing library statistics.
     """
 
     def __init__(self, parent, library):
+        super().__init__(parent, bg='')
         """
         Initialize the dashboard.
 
@@ -20,9 +21,7 @@ class Dashboard(ttk.Frame):
             parent: Parent widget.
             library: Library instance.
         """
-        super().__init__(parent)
         self.library = library
-
         self.create_widgets()
         self.refresh_stats()
 
@@ -35,7 +34,7 @@ class Dashboard(ttk.Frame):
         header.pack(pady=20)
 
         # Stats frame
-        stats_frame = ttk.Frame(self, style='Form.TFrame')
+        stats_frame = tk.Frame(self, bg='', highlightthickness=1, bd=0)
         stats_frame.pack(pady=20, padx=20, fill='x')
 
         # Total books

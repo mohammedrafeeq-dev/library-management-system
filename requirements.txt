@@ -1,2 +1,2 @@
 # Python dependencies
-# tkinter and sqlite3 are built-in
+pillow

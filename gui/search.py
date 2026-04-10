@@ -7,7 +7,7 @@ Allows searching books by title, author, or ID.
 import tkinter as tk
 from tkinter import ttk
 
-class Search(ttk.Frame):
+class Search(tk.Frame):
     """
     Search frame for finding books.
     """
@@ -20,7 +20,7 @@ class Search(ttk.Frame):
             parent: Parent widget.
             library: Library instance.
         """
-        super().__init__(parent)
+        super().__init__(parent, bg='')
         self.library = library
 
         self.create_widgets()
@@ -34,7 +34,7 @@ class Search(ttk.Frame):
         header.pack(pady=20)
 
         # Search frame
-        search_frame = ttk.Frame(self, style='Form.TFrame')
+        search_frame = tk.Frame(self, bg='', highlightthickness=1, bd=0)
         search_frame.pack(pady=10, padx=20, fill='x')
 
         # Search entry
@@ -53,7 +53,7 @@ class Search(ttk.Frame):
         search_btn.grid(row=2, column=0, columnspan=2, pady=10)
 
         # Results treeview
-        tree_frame = ttk.Frame(self)
+        tree_frame = tk.Frame(self, bg='', highlightthickness=0)
         tree_frame.pack(pady=20, padx=20, fill='both', expand=True)
 
         columns = ('ID', 'Title', 'Author', 'Quantity', 'Available', 'Status')

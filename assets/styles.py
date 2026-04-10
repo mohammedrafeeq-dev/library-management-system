@@ -14,8 +14,8 @@ def configure_styles():
     style = ttk.Style()
 
     # Configure general styles
-    style.configure('TFrame', background='#f0f0f0')
-    style.configure('TLabel', background='#f0f0f0', font=('Arial', 10))
+    style.configure('TFrame', background='')
+    style.configure('TLabel', background='', font=('Arial', 10))
     style.configure('TButton', font=('Arial', 10), padding=5)
     style.configure('TEntry', font=('Arial', 10), padding=5)
     style.configure('TCombobox', font=('Arial', 10), padding=5)
@@ -33,7 +33,7 @@ def configure_styles():
     style.configure('Treeview.Heading', font=('Arial', 10, 'bold'), background='#e0e0e0')
 
     # Form frame
-    style.configure('Form.TFrame', background='#ffffff', relief='raised', borderwidth=1)
+    style.configure('Form.TFrame', background='', relief='raised', borderwidth=1)
 
     # Status label
     style.configure('Status.TLabel', font=('Arial', 9), foreground='#666')

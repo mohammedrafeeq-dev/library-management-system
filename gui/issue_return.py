@@ -7,7 +7,7 @@ Handles issuing and returning books.
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-class IssueReturn(ttk.Frame):
+class IssueReturn(tk.Frame):
     """
     Issue/Return frame for borrowing and returning books.
     """
@@ -20,7 +20,7 @@ class IssueReturn(ttk.Frame):
             parent: Parent widget.
             library: Library instance.
         """
-        super().__init__(parent)
+        super().__init__(parent, bg='')
         self.library = library
 
         self.create_widgets()
@@ -34,7 +34,7 @@ class IssueReturn(ttk.Frame):
         header.pack(pady=20)
 
         # Issue frame
-        issue_frame = ttk.Frame(self, style='Form.TFrame')
+        issue_frame = tk.Frame(self, bg='', highlightthickness=1, bd=0)
         issue_frame.pack(pady=10, padx=20, fill='x')
 
         ttk.Label(issue_frame, text="Issue Book", font=('Arial', 12, 'bold')).pack(pady=5)
@@ -54,7 +54,7 @@ class IssueReturn(ttk.Frame):
         issue_btn.pack(pady=10)
 
         # Return frame
-        return_frame = ttk.Frame(self, style='Form.TFrame')
+        return_frame = tk.Frame(self, bg='', highlightthickness=1, bd=0)
         return_frame.pack(pady=20, padx=20, fill='x')
 
         ttk.Label(return_frame, text="Return Book", font=('Arial', 12, 'bold')).pack(pady=5)
