@@ -1,50 +1,76 @@
-# Library Management System (OOP + Tkinter GUI)
+# Library Management System
 
-A portfolio-ready desktop application that manages library operations with clean architecture, object-oriented design, and a polished Tkinter GUI.
+A polished, portfolio-ready desktop application built with Python, Tkinter, and SQLite. This system simulates real-world library workflows with clean architecture, intuitive navigation, and persistent book tracking.
 
-## Features
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.13%2B-blue)](https://www.python.org/)
 
-- Admin-driven library management
-- Add, update, and delete books
-- Search books by title, author, or ID
-- Issue and return books with availability validation
-- User borrowing tracking
-- Data persistence using SQLite
-- Export book data to CSV
-- Modern sidebar navigation interface
+## ✨ Highlights
 
-## Tech Stack
+- **Full library lifecycle**: add, edit, delete, issue, and return books
+- **Search and filter**: find books by title, author, or book ID
+- **Data persistence**: SQLite stores all inventory and loan records locally
+- **Modern GUI**: responsive sidebar navigation and clean page layout
+- **CSV export**: download the book inventory for reporting or sharing
+- **Object-oriented design**: modular models, services, and UI components
+
+## 🚀 Features
+
+- Add new books with title, author, genre, and quantity
+- Update existing book details in a structured form
+- Delete books safely from inventory
+- Issue books to users and track borrowing status
+- Return overdue books and update availability automatically
+- Search and view book records instantly
+- Export current inventory to CSV for offline reporting
+- Clean separation between UI, business logic, and database layers
+
+## 🧩 Tech Stack
 
 - Python 3.13+
-- Tkinter for desktop GUI
-- SQLite for local data persistence
-- Pillow for image handling
-- CSV module for export functionality
+- Tkinter for desktop UI
+- SQLite for local database persistence
+- Pillow for image and UI asset handling
+- CSV module for simple export support
 
+## 📸 Screenshots
 
-## How to Run
+![Dashboard](screenshots/dashboard.png)
 
-1. Ensure Python 3.7+ is installed on your system.
-2. Open a terminal inside the project directory.
-3. Install dependencies:
+![Manage Books](screenshots/manage_books.png)
+
+![Issue/Return](screenshots/issue_return.png)
+
+![Search](screenshots/search.png)
+
+## 🛠️ Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/mohammedrafeeq-dev/library-management-system.git
+cd library-management-system
+```
+
+2. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Start the application:
+3. Launch the app:
 
 ```bash
 python main.py
 ```
 
-5. Optionally add sample data for testing:
+4. (Optional) Seed sample data for quick testing:
 
 ```bash
 python test.py
 ```
 
-## Project Structure
+## 🧭 Project Structure
 
 ```
 Library Management System/
@@ -75,8 +101,21 @@ Library Management System/
 └── README.md
 ```
 
-## Notes
+## 💡 Notes
 
-- The app is designed for desktop use and keeps data locally in `database/library.db`.
-- Add actual screenshot images to the `screenshots/` folder for a production GitHub repository.
-- If you want to upload to GitHub, add a remote and push the repository.
+- The application stores data locally in `database/library.db`.
+- Replace placeholder screenshots with real captures for a live GitHub portfolio.
+- This repo is ready for further enhancements such as user authentication, role management, and reporting dashboards.
+
+## ✅ Want to Improve It Further?
+
+Consider adding:
+
+- user login and admin access control
+- overdue fine calculation
+- book reservation and waiting list
+- enhanced export formats like Excel or PDF
+
+---
+
+Built for portfolio presentation and practical desktop library management.
