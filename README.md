@@ -1,112 +1,81 @@
 # Library Management System
 
-A polished, portfolio-ready desktop application built with Python, Tkinter, and SQLite. This system simulates real-world library workflows with clean architecture, intuitive navigation, and persistent book tracking.
+A small desktop library app written in Python with Tkinter and SQLite. It keeps books and users in a local database and gives you four screens: a dashboard with counts, a book manager, an issue/return form, and a search page.
 
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.13%2B-blue)](https://www.python.org/)
+This README describes what the code in this repository actually does. Where something is unfinished, it says so.
 
-## ✨ Highlights
+## What it does
 
-- **Full library lifecycle**: add, edit, delete, issue, and return books
-- **Search and filter**: find books by title, author, or book ID
-- **Data persistence**: SQLite stores all inventory and loan records locally
-- **Modern GUI**: responsive sidebar navigation and clean page layout
-- **CSV export**: download the book inventory for reporting or sharing
-- **Object-oriented design**: modular models, services, and UI components
+- Add, edit and delete books (title, author, quantity)
+- List all books with total and available copies
+- Search books by title, author or book ID
+- Issue a book to a user and return it
+- Export the current book list to `books_export.csv`
+- Show library totals on a dashboard (total copies, available copies, borrowed copies)
+- Store everything in SQLite at `database/library.db`
 
-## 🚀 Features
+## Requirements
 
-- Add new books with title, author, genre, and quantity
-- Update existing book details in a structured form
-- Delete books safely from inventory
-- Issue books to users and track borrowing status
-- Return overdue books and update availability automatically
-- Search and view book records instantly
-- Export current inventory to CSV for offline reporting
-- Clean separation between UI, business logic, and database layers
+- Python 3.9 or newer
+- Tkinter (bundled with the standard Python installer on Windows and macOS; on Debian/Ubuntu install `python3-tk`)
+- Pillow, for the background image
 
-## 🧩 Tech Stack
-
-- Python 3.13+
-- Tkinter for desktop UI
-- SQLite for local database persistence
-- Pillow for image and UI asset handling
-- CSV module for simple export support
-
-
-## 🛠️ Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/mohammedrafeeq-dev/library-management-system.git
-cd library-management-system
-```
-
-2. Install dependencies:
+## Setup and run
 
 ```bash
 pip install -r requirements.txt
-```
-
-3. Launch the app:
-
-```bash
+mkdir -p database
 python main.py
 ```
 
-4. (Optional) Seed sample data for quick testing:
+The `database` directory is not in the repository (it is gitignored), and the app does not create it. If you skip the `mkdir`, the first database call fails with `sqlite3.OperationalError: unable to open database file`.
+
+The app also needs `LMS Background.jpg` in the project root. It raises `FileNotFoundError` at startup if the file is missing. That file is in the repository.
+
+## Sample data
+
+The app starts with an empty database, and there is no screen for adding users. To get something to work with:
 
 ```bash
-python test.py
+python test.py    # adds 4 books and 3 users (IDs 1-4 and 1-3)
+python check.py   # prints the books, users and statistics to the terminal
 ```
 
-## 🧭 Project Structure
+Run `test.py` once. Running it twice inserts the same books again under new IDs.
+
+## Project layout
 
 ```
-Library Management System/
-├── main.py
-├── models/
-│   ├── book.py
-│   └── user.py
-├── services/
-│   ├── database.py
-│   └── library.py
-├── gui/
-│   ├── app.py
-│   ├── dashboard.py
-│   ├── manage_books.py
-│   ├── issue_return.py
-│   └── search.py
-├── assets/
-│   └── styles.py
-├── database/
-│   └── library.db
-├── screenshots/
-│   ├── dashboard.png
-│   ├── manage_books.png
-│   ├── issue_return.png
-│   └── search.png
-├── requirements.txt
-├── .gitignore
-└── README.md
+main.py               starts the Tkinter app
+models/book.py        Book: quantity, available_quantity, borrow/return
+models/user.py        User: name and the list of borrowed book IDs
+services/database.py  SQLite access: schema, CRUD, search
+services/library.py   business logic on top of the database
+gui/app.py            main window, sidebar navigation, background image
+gui/dashboard.py      counts page
+gui/manage_books.py   add/update/delete form, book table, CSV export
+gui/issue_return.py   issue and return forms
+gui/search.py         search page
+assets/styles.py      ttk styles
+test.py               sample-data seeder
+check.py              prints the database contents
 ```
 
-## 💡 Notes
+## What is finished
 
-- The application stores data locally in `database/library.db`.
-- Replace placeholder screenshots with real captures for a live GitHub portfolio.
-- This repo is ready for further enhancements such as user authentication, role management, and reporting dashboards.
+- Book CRUD, CSV export and search all work and write through to SQLite.
+- Issue and return update the database correctly: `books.available_quantity` goes down and up, and the user's `borrowed_books` list is updated.
+- The GUI runs and the four screens switch without errors.
 
-## ✅ Want to Improve It Further?
+## What is not finished
 
-Consider adding:
+- **Issue and return are invisible in the interface.** The database row is updated correctly, but `get_all_books()` and `search_books()` rebuild each `Book` from the `quantity` column only, so the table and the dashboard always show every copy as available. After issuing one copy of a book with quantity 5, the database says 4 available while the app still shows 5 and a borrowed count of 0. The fix is to load `available_quantity` and `status` in those two queries, the way `get_book_by_id()` already does.
+- **No user management.** Users can only be created by running `test.py`. There is no screen to add, edit or list users, so the issue/return forms depend on knowing user IDs in advance.
+- **No login, roles or permissions.** Anyone who runs the app has full access.
+- **No due dates, fines or reservations.**
+- **No automated tests.** `test.py` seeds data and `check.py` prints it; neither asserts anything.
 
-- user login and admin access control
-- overdue fine calculation
-- book reservation and waiting list
-- enhanced export formats like Excel or PDF
+## Notes
 
----
-
-Built for portfolio presentation and practical desktop library management.
+- Data lives in a single local SQLite file. There is no server and no multi-user support.
+- The CSV export always writes `books_export.csv` to the current working directory.
